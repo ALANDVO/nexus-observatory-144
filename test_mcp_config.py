@@ -38,16 +38,21 @@ def test_no_cmd_c_wrapper():
     assert not cmd.startswith('cmd /c'), f"FAIL: command starts with 'cmd /c', should be direct 'uvx'"
     print(f"✓ No Windows-only cmd /c wrapper present")
 
-def main():
+def test_description_mentions_cross_platform():
+    """Test that description field mentions cross-platform compatibility."""
+    data = test_mcp_json_valid()
+    desc = data['mcpServers']['blender'].get('description', '')
+    assert 'cross-platform' in desc.lower(), f"Description should mention cross-platform, got: {desc}"
+    print(f"✓ description mentions cross-platform: {desc}")
+
+if __name__ == '__main__':
     print("=== MCP Config Cross-Platform Compatibility Tests ===\n")
     
     test_no_cmd_c_wrapper()
     test_command_is_uvx()
     test_args_correct()
     test_mcp_json_valid()
+    test_description_mentions_cross_platform()
     
     print("\n=== All tests passed! ===")
-    return 0
-
-if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(0)
